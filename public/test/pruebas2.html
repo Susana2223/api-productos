@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+</head>
+
+<body>
+  <style>
+    * {
+      padding: 0px;
+      margin: 0px;
+      border: 0px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: normal;
+    }
+
+    .contenedor {
+      width: 90%;
+      margin: 0 auto;
+      background-color: antiquewhite;
+      padding: 0.5rem;
+      text-align: center;
+    }
+
+    .tarjeta {
+      padding: 1rem;
+      /* <M>*/
+      width: 350px;
+      background-color: aqua;
+      display: inline-block;
+      border-radius: 10px;
+      margin-bottom: 0.25rem;
+      /* */
+    }
+
+    .tarjeta a {
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .tarjeta a:hover {
+      text-decoration: underline;
+    }
+
+    .tarjeta h5 {
+      font-style: italic;
+      margin-bottom: 0.25rem;
+    }
+  </style>
+
+
+  <select name="selector-carreras" id="selector-carreras">
+    <option value="">Mostrar todas</option>
+    <option value="Ingenieria de software">Ingeniería de Software</option>
+    <option value="Administracion de empresas">Administracion de empresas</option>
+    <option value="Administracion Industrial">Administracion Industrial</option>
+  </select>
+
+  <div class="contenedor">
+
+  </div>
+
+  <script>
+    /*Imaginesmos que los datos para las tarjetas vienen de una consulta*/
+    /*Con esta información ¿como las renderizamos?*/
+    const alumnos = [
+      {
+        apellidos: "Francia Minaya",
+        nombres: "jhon edward",
+        carrera: "Ingenieria de software",
+        telefono: "908765432",
+        correo: "jhonminaya@gmail.com"
+      },
+
+      {
+        apellidos: "Atuncar Pasache",
+        nombres: "Susana Milagros",
+        carrera: "Ingenieria de software",
+        telefono: "907763969",
+        correo: "susana@gmail.com"
+      },
+
+      {
+        apellidos: "Pachas Rojas",
+        nombres: "Giampier",
+        carrera: "Ingenieria de software",
+        telefono: "987123614",
+        correo: "giampier@gmail.com"
+      },
+
+      {
+        apellidos: "Flores Lazaro",
+        nombres: "Norelys",
+        carrera: "Administracion Industrial",
+        telefono: "954444777",
+        correo: "norelys@gmail.com"
+      },
+
+      {
+        apellidos: "Casiano Magallanes",
+        nombres: "Melany",
+        carrera: "Administracion de empresas",
+        telefono: "954173254",
+        correo: "melany@gmail.com"
+      }
+    ]
+
+    const contenedor = document.querySelector(".contenedor") // . = clase
+    const selector = document.getElementById('selector-carreras')
+
+    //Evento (¿Cuándo ejecutamos la instrucción?)
+    selector.addEventListener("change", function () {
+      renderizarTarjetas(selector.value)
+    })
+
+    //Continuamos..........
+    //Manejo de DOM (Documento Object Model)
+    //Esta funcion requiere el nombre de una carrera (opcional), aplicar
+    //el filtro con el nombre de la carrera, en caso este vacia, mostrar todo
+    function renderizarTarjetas(carrera = "") {
+      let listaFiltrada = []
+      contenedor.innerHTML = ''
+
+      /*
+      if (carrera.trim() === "") {
+        listaFiltrada = alumnos
+      } else {
+        listaFiltrada = alumnos.filter(alumno => alumno.carrera === carrera)
+      }
+      */
+
+      listaFiltrada = carrera.trim() === ""
+        ? alumnos
+        : alumnos.filter(alumno => alumno.carrera === carrera)
+
+      //Paso 1 - Recorrer todo el arreglo
+      listaFiltrada.forEach(alumno => {
+        const nuevaTarjeta = `
+          <div class="tarjeta">
+          <h4>${alumno.apellidos} ${alumno.nombres}</h4>
+          <h5>${alumno.carrera}</h5>
+          <a href="tel:${alumno.telefono}">Contactar</a>
+          <a href="mailto:${alumno.correo}">Enviar correo</a>
+        </div>
+          `
+
+        contenedor.innerHTML += nuevaTarjeta
+      })
+    }
+
+    renderizarTarjetas("Ingenieria de software")
+  </script>
+</body>
+
+</html>

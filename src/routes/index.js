@@ -10,6 +10,7 @@ const { Router } = require('express')
 const ProductoRoutes = require('./producto.routes')
 const ClienteRoutes = require('./cliente.routes')
 const ProveedorRoutes = require('./proveedor.routes')
+const TiendaRoutes = require('./tienda.routes')
 
 //Esto es solo es uno para todas las rutas
 const router = Router()
@@ -18,6 +19,7 @@ const router = Router()
 router.use('/productos', ProductoRoutes)
 router.use('/clientes', ClienteRoutes)
 router.use('/proveedores', ProveedorRoutes)
+router.use('/tiendas', TiendaRoutes)
 
 //Se exportan todas las rutas
 module.exports = router

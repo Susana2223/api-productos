@@ -62,3 +62,24 @@ insert into proveedores (razonsocial, contacto, ruc, direccion) values
 
 select * from proveedores;
 
+create table if not exists tiendas
+(
+	id			int UNSIGNED not null auto_increment primary key,
+    ciudad		varchar(100)	not null,
+    direccion	varchar(200)	not null,
+    telefono	varchar(15)		not null,
+    responsable	varchar(100)	not null,
+    apertura	time			not null,
+    cierre		time			not null,
+    create_at	datetime		not null default now(),
+    update_at	datetime	    null
+)ENGINE = INNODB;
+
+insert into tiendas
+    (ciudad, direccion, telefono, responsable, apertura, cierre)
+values
+    ('Lima', 'Av. Arequipa 1234', '014567890', 'Carlos Ramos', '09:00', '21:00'),
+    ('Chincha', 'Jr. Lima 250', '056123456', 'Ana Torres', '08:00', '20:00');
+
+select * from tiendas;
+
